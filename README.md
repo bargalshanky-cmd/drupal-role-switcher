@@ -63,6 +63,12 @@ login.
    the active theme's header/navigation region — no manual Block Layout
    configuration is required.
 
+When the optional **Toolbar** module is enabled, users with the **access
+toolbar** permission see the role switcher in the admin toolbar. The header
+block is hidden for those users so the UI is not shown twice. Users without
+**access toolbar** (or without Toolbar enabled) still get the block in the
+theme header when they have at least one switchable role.
+
 ### Uninstalling
 
 ```
@@ -79,11 +85,12 @@ removed from the container; no further cleanup is necessary.
 
 1. Log in as a user who holds two or more custom roles (e.g. `editor`
    and `reviewer`).
-2. An "Acting as" dropdown appears automatically near the top of every
-   page. (If you only hold one role, or zero switchable roles, the
-   dropdown does not appear — there is nothing to switch between.)
-3. Select a role from the dropdown and click **Switch**. The page reloads
-   and a confirmation message appears.
+2. With **access toolbar**, open the **Acting as** tab in the admin toolbar
+   and pick a role from the tray (or use the header dropdown otherwise).
+   If you have zero switchable roles, nothing is shown.
+3. In the header block, select a role from the dropdown and click
+   **Switch**. The page reloads and a confirmation message appears.
+   Toolbar tray links switch immediately via a full page redirect.
 4. From that point on, only the selected role's permissions are active —
    your other roles are completely overridden, not merged.
 5. To go back to normal, select **"- All my original roles -"** from the
@@ -102,15 +109,18 @@ role_switcher/
 ├── role_switcher.routing.yml       The /user/role-switch route
 ├── role_switcher.services.yml      Service container wiring (see §6)
 ├── role_switcher.install           hook_install() / hook_uninstall()
-├── role_switcher.module            hook_user_login()
+├── role_switcher.module            hook_user_login(), hook_toolbar()
 └── src/
     ├── Service/
     │   ├── RoleSwitcherManager.php       Core business logic
     │   └── RoleSwitcherAccountProxy.php  current_user service decorator
     ├── Form/
     │   └── RoleSwitchForm.php            The "Acting as" dropdown form
+    ├── ToolbarHandler.php                Admin toolbar tab + tray
+    ├── RoleSwitcherLazyBuilders.php      Lazy-built role links in toolbar tray
+    ├── Controller/RoleSwitchController.php  Toolbar link actions
     └── Plugin/Block/
-        └── RoleSwitcherBlock.php         Renders the form as a block
+        └── RoleSwitcherBlock.php         Renders the form (non-toolbar users)
 ```
 
 ### `role_switcher.info.yml`
@@ -153,6 +163,8 @@ The most architecturally important file. Defines two services:
   the module is uninstalled, leaving no orphaned configuration behind.
 
 ### `role_switcher.module`
+- `role_switcher_toolbar()` — implements `hook_toolbar()`. Delegates to
+  `ToolbarHandler` for the toolbar item (tab + tray with lazy-loaded links to each switchable role).
 - `role_switcher_user_login()` — implements `hook_user_login()`. Clears
   any session-level role override the instant a user logs in, so a
   switch made in a previous session can never silently carry forward

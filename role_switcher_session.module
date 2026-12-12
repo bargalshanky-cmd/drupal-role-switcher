@@ -8,6 +8,7 @@
  * @date 2026-06-30
  */
 
+use Drupal\role_switcher_session\ToolbarHandler;
 use Drupal\user\UserInterface;
 
 /**
@@ -39,4 +40,17 @@ function role_switcher_session_user_login(UserInterface $account) {
       \Drupal::logger('role_switcher_session')->error($e->getMessage());
     }
   }
+}
+
+/**
+ * Implements hook_toolbar().
+ */
+function role_switcher_session_toolbar() {
+  if (!\Drupal::moduleHandler()->moduleExists('toolbar')) {
+    return [];
+  }
+
+  return \Drupal::service('class_resolver')
+    ->getInstanceFromDefinition(ToolbarHandler::class)
+    ->toolbar();
 }

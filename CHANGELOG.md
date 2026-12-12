@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased]
+
+### Added
+- Admin toolbar item (`#toolbar-item-role_switcher_session`): Devel-style tab and tray with links for each switchable role and "All my original roles".
+- Routes `/user/role-switch/set/{role}` and `/user/role-switch/clear` for toolbar switching.
+- `ToolbarHandler`, `RoleSwitcherLazyBuilders`, and `RoleSwitchController`.
+- Toolbar icon library with Gin-compatible CSS load order (`hook_css_alter`).
+
+### Changed
+- Header block is hidden for users with the "access toolbar" permission when the Toolbar module is enabled (toolbar is the primary UI).
+- Toolbar module is optional; the admin toolbar item is registered only when Toolbar is enabled.
+
 ## [1.0.1] - 2026-07-15
 
 ### Changed

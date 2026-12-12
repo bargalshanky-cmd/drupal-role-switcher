@@ -1,0 +1,11 @@
+/**
+ * Role Switcher toolbar icons.
+ *
+ * Loaded after Gin / Admin Toolbar theme CSS (see hook_css_alter). Gin sets
+ * `background` on tray link ::before pseudo-elements, which clears
+ * background-image unless overridden with equal or higher specificity.
+ */
+
+.toolbar .toolbar-bar .toolbar-icon-role-switcher::before {
+  --icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3e%3cpath fill='%23bebebe' d='M8 8c1.657 0 3-1.567 3-3.5S9.657 1 8 1 5 2.567 5 4.5 6.343 8 8 8zm0 1c-2.21 0-6 1.12-6 3.333V14h12v-1.667C14 10.12 10.21 9 8 9zm6.5-7.5c.828 0 1.5-.895 1.5-2s-.672-2-1.5-2-1.5.895-1.5 2 .672 2 1.5 2zM1.5 3.5C2.328 3.5 3 2.605 3 1.5S2.328-.5 1.5-.5 0 .395 0 1.5.672 3.5 1.5 3.5z'/%3e%3c/svg%3e");
+}

@@ -23,3 +23,9 @@ services:
     arguments:
       - '@role_switcher_session.current_user.inner'
       - '@role_switcher_session.manager'
+
+  role_switcher_session.lazy_builders:
+    class: Drupal\role_switcher_session\RoleSwitcherLazyBuilders
+    arguments:
+      - '@current_user'
+      - '@role_switcher_session.manager'

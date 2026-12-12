@@ -22,9 +22,9 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
  * Renders the role-switching dropdown (RoleSwitchForm) and is
  * automatically placed in the active theme's header/navigation region by
  * role_switcher_install() when the module is first enabled â€” no manual
- * Block Layout configuration is required. The block is automatically
- * hidden for any user who has fewer than two switchable roles, since
- * there would be nothing meaningful to switch between.
+ * Block Layout configuration is required. Users with the "access toolbar"
+ * permission use the admin toolbar item instead; this block is hidden for
+ * them. The block is hidden for any user who has no switchable roles.
  *
  * @Block(
  *   id = "role_switcher_block",
@@ -100,7 +100,8 @@ class RoleSwitcherBlock extends BlockBase implements ContainerFactoryPluginInter
     // safety-netted back in by getEffectiveRoles()), even though
     // 'administrator' itself never appears as a switchable option.
     return AccessResult::allowedIf(count($options) >= 1)
-      ->addCacheContexts(['user.roles', 'session']);
+      ->andIf(AccessResult::allowedIf(!$account->hasPermission('access toolbar')))
+      ->addCacheContexts(['user.roles', 'session', 'user.permissions']);
   }
 
   /**

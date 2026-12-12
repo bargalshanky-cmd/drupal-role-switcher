@@ -16,3 +16,20 @@ role_switcher_session.switch_form:
     _title: 'Switch role'
   requirements:
     _user_is_logged_in: 'TRUE'
+
+role_switcher_session.switch_role:
+  path: '/user/role-switch/set/{role}'
+  defaults:
+    _controller: '\Drupal\role_switcher_session\Controller\RoleSwitchController::switchRole'
+    _title: 'Switch role'
+  requirements:
+    _user_is_logged_in: 'TRUE'
+    role: '[a-z0-9_]+'
+
+role_switcher_session.clear_role:
+  path: '/user/role-switch/clear'
+  defaults:
+    _controller: '\Drupal\role_switcher_session\Controller\RoleSwitchController::clearRole'
+    _title: 'Clear role switch'
+  requirements:
+    _user_is_logged_in: 'TRUE'

@@ -6,3 +6,10 @@ role_switcher_session:
   css:
     component:
       css/role-switcher.css: {}
+
+role_switcher_toolbar:
+  version: VERSION
+  css:
+    theme:
+      css/role-switcher.toolbar.css:
+        weight: 250
