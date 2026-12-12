@@ -16,9 +16,9 @@ assignment in the database.
 Some users in this site legitimately hold multiple roles at once, for
 example:
 
-- `csr_admin`
-- `volunteer`
-- `trustee`
+- `editor`
+- `reviewer`
+- `approver`
 
 By default, Drupal applies the **union** of all permissions granted by
 every role a user holds, all the time. There is no built-in way for the
@@ -77,8 +77,8 @@ removed from the container; no further cleanup is necessary.
 
 ## 4. How To Use It (End User)
 
-1. Log in as a user who holds two or more custom roles (e.g. `csr_admin`
-   and `volunteer`).
+1. Log in as a user who holds two or more custom roles (e.g. `editor`
+   and `reviewer`).
 2. An "Acting as" dropdown appears automatically near the top of every
    page. (If you only hold one role, or zero switchable roles, the
    dropdown does not appear — there is nothing to switch between.)
@@ -214,30 +214,30 @@ served stale from cache after a switch.
 ## 6. Request Flow (End-to-End Example)
 
 ```
-User has roles: csr_admin, volunteer  (in the database, users_roles table)
+User has roles: editor, reviewer  (in the database, users_roles table)
 
 1. LOGIN
    role_switcher_user_login() → manager->clearActiveRole()
-   → no override → getEffectiveRoles() returns [csr_admin, volunteer] (full)
+   → no override → getEffectiveRoles() returns [editor, reviewer] (full)
 
-2. USER SELECTS "csr_admin" IN THE DROPDOWN
+2. USER SELECTS "editor" IN THE DROPDOWN
    RoleSwitchForm::doSwitch()
-     → RoleSwitcherManager::setActiveRole($account, 'csr_admin')
-       → validates 'csr_admin' is genuinely one of the account's roles
-       → session['role_switcher_active_role'] = 'csr_admin'
+     → RoleSwitcherManager::setActiveRole($account, 'editor')
+       → validates 'editor' is genuinely one of the account's roles
+       → session['role_switcher_active_role'] = 'editor'
 
 3. USER VISITS ANY PAGE (e.g. an admin route)
    Drupal's routing layer calls \Drupal::currentUser()->hasPermission(...)
      → resolves to RoleSwitcherAccountProxy::hasPermission()
        → getRoles(TRUE) → manager->getEffectiveRoles()
-         → session has 'csr_admin' → returns ['csr_admin']
-   → only csr_admin's permissions apply; volunteer's are not active
+         → session has 'editor' → returns ['editor']
+   → only editor's permissions apply; reviewer's are not active
 
 4. USER SELECTS "- All my original roles -"
    doSwitch() → empty value → manager->clearActiveRole()
      → session key removed + session->save() (persists immediately)
    → next request: getActiveRole() = NULL
-     → getEffectiveRoles() returns [csr_admin, volunteer] again (full)
+     → getEffectiveRoles() returns [editor, reviewer] again (full)
 ```
 
 ---
