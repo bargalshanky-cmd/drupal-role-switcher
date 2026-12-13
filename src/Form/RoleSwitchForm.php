@@ -13,7 +13,7 @@ use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
  * @file
  * Contains \Drupal\role_switcher_session\Form\RoleSwitchForm.
  *
- * @author Vaibhav Bargal
+ * @author Shanky
  * @date 2026-06-30
  */
 
@@ -28,7 +28,7 @@ use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
  * "- All my original roles -" option clears the override and restores
  * the user's full, database-assigned role set.
  *
- * @author Vaibhav Bargal
+ * @author Shanky
  * @date 2026-06-30
  */
 class RoleSwitchForm extends FormBase {
@@ -54,7 +54,7 @@ class RoleSwitchForm extends FormBase {
    * Drupal service container, following standard Form API dependency
    * injection conventions.
    *
-   * @author Vaibhav Bargal
+   * @author Shanky
    * @date 2026-06-30
    */
   public static function create(ContainerInterface $container) {
@@ -67,7 +67,7 @@ class RoleSwitchForm extends FormBase {
   /**
    * {@inheritdoc}
    *
-   * @author Vaibhav Bargal
+   * @author Shanky
    * @date 2026-06-30
    */
   public function getFormId() {
@@ -83,7 +83,7 @@ class RoleSwitchForm extends FormBase {
    * nothing (see RoleSwitcherBlock::blockAccess() for the access-level
    * equivalent of this same check).
    *
-   * @author Vaibhav Bargal
+   * @author Shanky
    * @date 2026-06-30
    */
   public function buildForm(array $form, FormStateInterface $form_state) {
@@ -143,7 +143,7 @@ class RoleSwitchForm extends FormBase {
    *   The form render array, with status/error messages appended, to be
    *   used as the AJAX response content.
    *
-   * @author Vaibhav Bargal
+   * @author Shanky
    * @date 2026-06-30
    */
   public function ajaxSwitch(array &$form, FormStateInterface $form_state) {
@@ -168,7 +168,7 @@ class RoleSwitchForm extends FormBase {
    * switch. The front page is always safe to land on regardless of which
    * role is currently active.
    *
-   * @author Vaibhav Bargal
+   * @author Shanky
    * @date 2026-06-30
    */
   public function submitForm(array &$form, FormStateInterface $form_state) {
@@ -190,7 +190,7 @@ class RoleSwitchForm extends FormBase {
    *   The current form state, containing the submitted 'active_role'
    *   value.
    *
-   * @author Vaibhav Bargal
+   * @author Shanky
    * @date 2026-06-30
    */
   protected function doSwitch(FormStateInterface $form_state): void {

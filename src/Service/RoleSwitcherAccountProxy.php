@@ -9,7 +9,7 @@ use Drupal\Core\Session\AccountProxyInterface;
  * @file
  * Contains \Drupal\role_switcher_session\Service\RoleSwitcherAccountProxy.
  *
- * @author Vaibhav Bargal
+ * @author Shanky
  * @date 2026-06-30
  */
 
@@ -32,7 +32,7 @@ use Drupal\Core\Session\AccountProxyInterface;
  * never changes who the user is, only what they are currently allowed
  * to do.
  *
- * @author Vaibhav Bargal
+ * @author Shanky
  * @date 2026-06-30
  */
 class RoleSwitcherAccountProxy implements AccountProxyInterface {
@@ -61,7 +61,7 @@ class RoleSwitcherAccountProxy implements AccountProxyInterface {
    * @param \Drupal\role_switcher_session\Service\RoleSwitcherManager $manager
    *   The Role Switcher manager, used to resolve the effective role list.
    *
-   * @author Vaibhav Bargal
+   * @author Shanky
    * @date 2026-06-30
    */
   public function __construct(AccountProxyInterface $inner, RoleSwitcherManager $manager) {
@@ -75,7 +75,7 @@ class RoleSwitcherAccountProxy implements AccountProxyInterface {
    * Passed straight through to the original service; setting the
    * underlying account (e.g. on login) is unrelated to role switching.
    *
-   * @author Vaibhav Bargal
+   * @author Shanky
    * @date 2026-06-30
    */
   public function setAccount(AccountInterface $account) {
@@ -85,7 +85,7 @@ class RoleSwitcherAccountProxy implements AccountProxyInterface {
   /**
    * {@inheritdoc}
    *
-   * @author Vaibhav Bargal
+   * @author Shanky
    * @date 2026-06-30
    */
   public function getAccount() {
@@ -97,7 +97,7 @@ class RoleSwitcherAccountProxy implements AccountProxyInterface {
    *
    * Identity (uid) is never affected by a role switch.
    *
-   * @author Vaibhav Bargal
+   * @author Shanky
    * @date 2026-06-30
    */
   public function id() {
@@ -107,7 +107,7 @@ class RoleSwitcherAccountProxy implements AccountProxyInterface {
   /**
    * {@inheritdoc}
    *
-   * @author Vaibhav Bargal
+   * @author Shanky
    * @date 2026-06-30
    */
   public function setInitialAccountId($account_id) {
@@ -123,7 +123,7 @@ class RoleSwitcherAccountProxy implements AccountProxyInterface {
    * point of the entire module — every other behavior change (hasRole(),
    * hasPermission()) is built on top of this method.
    *
-   * @author Vaibhav Bargal
+   * @author Shanky
    * @date 2026-06-30
    */
   public function getRoles($exclude_locked_roles = FALSE) {
@@ -140,7 +140,7 @@ class RoleSwitcherAccountProxy implements AccountProxyInterface {
    * Delegates to self::getRoles() so role-membership checks anywhere in
    * Drupal automatically reflect the active switch override.
    *
-   * @author Vaibhav Bargal
+   * @author Shanky
    * @date 2026-06-30
    */
   public function hasRole($rid) {
@@ -164,7 +164,7 @@ class RoleSwitcherAccountProxy implements AccountProxyInterface {
    * administrators of access even when 'administrator' is still present
    * in the effective role list.
    *
-   * @author Vaibhav Bargal
+   * @author Shanky
    * @date 2026-06-30
    */
   public function hasPermission($permission) {
@@ -188,7 +188,7 @@ class RoleSwitcherAccountProxy implements AccountProxyInterface {
   /**
    * {@inheritdoc}
    *
-   * @author Vaibhav Bargal
+   * @author Shanky
    * @date 2026-06-30
    */
   public function isAuthenticated() {
@@ -198,7 +198,7 @@ class RoleSwitcherAccountProxy implements AccountProxyInterface {
   /**
    * {@inheritdoc}
    *
-   * @author Vaibhav Bargal
+   * @author Shanky
    * @date 2026-06-30
    */
   public function isAnonymous() {
@@ -208,7 +208,7 @@ class RoleSwitcherAccountProxy implements AccountProxyInterface {
   /**
    * {@inheritdoc}
    *
-   * @author Vaibhav Bargal
+   * @author Shanky
    * @date 2026-06-30
    */
   public function getPreferredLangcode($fallback_to_default = TRUE) {
@@ -218,7 +218,7 @@ class RoleSwitcherAccountProxy implements AccountProxyInterface {
   /**
    * {@inheritdoc}
    *
-   * @author Vaibhav Bargal
+   * @author Shanky
    * @date 2026-06-30
    */
   public function getPreferredAdminLangcode($fallback_to_default = TRUE) {
@@ -228,7 +228,7 @@ class RoleSwitcherAccountProxy implements AccountProxyInterface {
   /**
    * {@inheritdoc}
    *
-   * @author Vaibhav Bargal
+   * @author Shanky
    * @date 2026-06-30
    */
   public function getDisplayName() {
@@ -238,7 +238,7 @@ class RoleSwitcherAccountProxy implements AccountProxyInterface {
   /**
    * {@inheritdoc}
    *
-   * @author Vaibhav Bargal
+   * @author Shanky
    * @date 2026-06-30
    */
   public function getEmail() {
@@ -248,7 +248,7 @@ class RoleSwitcherAccountProxy implements AccountProxyInterface {
   /**
    * {@inheritdoc}
    *
-   * @author Vaibhav Bargal
+   * @author Shanky
    * @date 2026-06-30
    */
   public function getTimeZone() {
@@ -258,7 +258,7 @@ class RoleSwitcherAccountProxy implements AccountProxyInterface {
   /**
    * {@inheritdoc}
    *
-   * @author Vaibhav Bargal
+   * @author Shanky
    * @date 2026-06-30
    */
   public function getLastAccessedTime() {
@@ -268,7 +268,7 @@ class RoleSwitcherAccountProxy implements AccountProxyInterface {
   /**
    * {@inheritdoc}
    *
-   * @author Vaibhav Bargal
+   * @author Shanky
    * @date 2026-06-30
    */
   public function getAccountName() {

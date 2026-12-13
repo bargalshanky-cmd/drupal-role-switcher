@@ -4,7 +4,7 @@
  * @file
  * Install hooks for the Role Switcher module.
  *
- * @author Vaibhav Bargal
+ * @author Shanky
  * @date 2026-06-30
  */
 
@@ -27,7 +27,7 @@
  * Idempotent: if a block with the computed id already exists (e.g. the
  * module is being re-installed), this function does nothing.
  *
- * @author Vaibhav Bargal
+ * @author Shanky
  * @date 2026-06-30
  */
 function role_switcher_session_install() {
@@ -80,7 +80,7 @@ function role_switcher_session_install() {
  * `current_user` service decorator is removed from the container — no
  * further cleanup is required for those.
  *
- * @author Vaibhav Bargal
+ * @author Shanky
  * @date 2026-06-30
  */
 function role_switcher_session_uninstall() {

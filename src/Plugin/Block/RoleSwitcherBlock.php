@@ -12,7 +12,7 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
  * @file
  * Contains \Drupal\role_switcher_session\Plugin\Block\RoleSwitcherBlock.
  *
- * @author Vaibhav Bargal
+ * @author Shanky
  * @date 2026-06-30
  */
 
@@ -32,7 +32,7 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
  *   category = @Translation("User")
  * )
  *
- * @author Vaibhav Bargal
+ * @author Shanky
  * @date 2026-06-30
  */
 class RoleSwitcherBlock extends BlockBase implements ContainerFactoryPluginInterface {
@@ -54,7 +54,7 @@ class RoleSwitcherBlock extends BlockBase implements ContainerFactoryPluginInter
   /**
    * {@inheritdoc}
    *
-   * @author Vaibhav Bargal
+   * @author Shanky
    * @date 2026-06-30
    */
   public static function create(ContainerInterface $container, array $configuration, $plugin_id, $plugin_definition) {
@@ -69,7 +69,7 @@ class RoleSwitcherBlock extends BlockBase implements ContainerFactoryPluginInter
    *
    * Renders the RoleSwitchForm as the block's content.
    *
-   * @author Vaibhav Bargal
+   * @author Shanky
    * @date 2026-06-30
    */
   public function build() {
@@ -86,7 +86,7 @@ class RoleSwitcherBlock extends BlockBase implements ContainerFactoryPluginInter
    * re-evaluated (not served from a stale cache) whenever the user's
    * roles or active session-level override change.
    *
-   * @author Vaibhav Bargal
+   * @author Shanky
    * @date 2026-06-30
    */
   protected function blockAccess(AccountInterface $account) {
@@ -107,7 +107,7 @@ class RoleSwitcherBlock extends BlockBase implements ContainerFactoryPluginInter
   /**
    * {@inheritdoc}
    *
-   * @author Vaibhav Bargal
+   * @author Shanky
    * @date 2026-06-30
    */
   public function getCacheContexts() {
@@ -120,7 +120,7 @@ class RoleSwitcherBlock extends BlockBase implements ContainerFactoryPluginInter
    * The block must never be cached (max age 0): it always needs to
    * reflect the user's live, current-session role-switch state.
    *
-   * @author Vaibhav Bargal
+   * @author Shanky
    * @date 2026-06-30
    */
   public function getCacheMaxAge() {

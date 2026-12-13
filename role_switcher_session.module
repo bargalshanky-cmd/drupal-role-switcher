@@ -4,7 +4,7 @@
  * @file
  * Hooks for the Role Switcher module.
  *
- * @author Vaibhav Bargal
+ * @author Shanky
  * @date 2026-06-30
  */
 
@@ -23,7 +23,7 @@ use Drupal\user\UserInterface;
  * @param \Drupal\user\UserInterface $account
  *   The user account that has just logged in.
  *
- * @author Vaibhav Bargal
+ * @author Shanky
  * @date 2026-06-30
  */
 function role_switcher_session_user_login(UserInterface $account) {
