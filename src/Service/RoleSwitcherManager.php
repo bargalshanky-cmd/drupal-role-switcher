@@ -54,9 +54,7 @@ class RoleSwitcherManager {
   }
 
   public function clearActiveRole(): void {
-    $session = $this->getSession();
-    $session->remove(self::SESSION_KEY);
-    $session->save();
+    $this->getSession()->remove(self::SESSION_KEY);
   }
 
   public function getActiveRole(AccountInterface $account): ?string {
