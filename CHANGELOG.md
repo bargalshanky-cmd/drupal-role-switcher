@@ -14,6 +14,9 @@ All notable changes to this project will be documented in this file.
 - Header block is hidden for users with the "access toolbar" permission when the Toolbar module is enabled (toolbar is the primary UI).
 - Toolbar module is optional; the admin toolbar item is registered only when Toolbar is enabled.
 
+### Fixed
+- Reading the active role after the response is sent no longer tries to restart the session, which threw a "headers have already been sent" exception (for example during Search API post-request indexing).
+
 ## [1.0.1] - 2026-07-15
 
 ### Changed

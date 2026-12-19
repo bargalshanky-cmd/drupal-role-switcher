@@ -58,7 +58,15 @@ class RoleSwitcherManager {
   }
 
   public function getActiveRole(AccountInterface $account): ?string {
-    $rid = $this->getSession()->get(self::SESSION_KEY);
+    $session = $this->getSession();
+    // Once the response is sent, the session is saved and closed. Reading it
+    // again restarts it, which throws because headers were already sent. This
+    // happens when code checks access after the response, such as Search API
+    // indexing items at the end of the request.
+    if (!$session->isStarted() && headers_sent()) {
+      return NULL;
+    }
+    $rid = $session->get(self::SESSION_KEY);
     if (!$rid) {
       return NULL;
     }
