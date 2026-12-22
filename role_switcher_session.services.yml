@@ -24,6 +24,17 @@ services:
       - '@role_switcher_session.current_user.inner'
       - '@role_switcher_session.manager'
 
+  # Makes permission checks on the user entity of the current user respect
+  # the switched role, so the user.permissions cache context stays correct.
+  # The access policy API does not exist before Drupal 10.3.
+  role_switcher_session.access_policy_processor:
+    class: Drupal\role_switcher_session\Service\RoleSwitcherAccessPolicyProcessor
+    decorates: access_policy_processor
+    decoration_on_invalid: ignore
+    arguments:
+      - '@role_switcher_session.access_policy_processor.inner'
+      - '@current_user'
+
   role_switcher_session.lazy_builders:
     class: Drupal\role_switcher_session\RoleSwitcherLazyBuilders
     arguments:
