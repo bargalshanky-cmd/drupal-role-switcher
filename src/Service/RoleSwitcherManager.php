@@ -70,6 +70,13 @@ class RoleSwitcherManager {
     if (!$rid) {
       return NULL;
     }
+    // Core temporarily makes another account the current user, for example to
+    // calculate that account's permissions. The switch belongs only to the
+    // session owner, so ignore it for others without clearing it.
+    $uid = $session->get('uid');
+    if ($uid !== NULL && (int) $uid !== (int) $account->id()) {
+      return NULL;
+    }
     if (!in_array($rid, $account->getRoles(), TRUE)) {
       $this->clearActiveRole();
       return NULL;

@@ -54,7 +54,8 @@ class RoleSwitcherPermissionsTest extends KernelTestBase {
     $editor_context = $context->getContext();
 
     // The hash is cached per user for the duration of a request.
-    $this->container->get('cache.memory')->deleteAll();
+    $bin = $this->container->has('cache.memory') ? 'cache.memory' : 'cache.static';
+    $this->container->get($bin)->deleteAll();
     $session->set(RoleSwitcherManager::SESSION_KEY, 'manager');
     $this->assertFalse($user->hasPermission('access content'));
     $this->assertTrue($user->hasPermission('access user profiles'));

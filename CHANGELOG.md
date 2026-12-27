@@ -15,6 +15,9 @@ All notable changes to this project will be documented in this file.
 - Toolbar module is optional; the admin toolbar item is registered only when Toolbar is enabled.
 
 ### Fixed
+- Permission checks on the user entity of the current user now respect the switched role. Code that relied on them using all roles of the account gets a different result.
+- A switched role no longer affects permission checks on other users, and such checks no longer reset the switch.
+- Users are no longer logged out right after login.
 - Reading the active role after the response is sent no longer tries to restart the session, which threw a "headers have already been sent" exception (for example during Search API post-request indexing).
 
 ## [1.0.1] - 2026-07-15
