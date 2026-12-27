@@ -2,7 +2,7 @@
 
 All notable changes to this project will be documented in this file.
 
-## [Unreleased]
+## [1.0.2] - 2026-12-27
 
 ### Added
 - Admin toolbar item (`#toolbar-item-role_switcher_session`): Devel-style tab and tray with links for each switchable role and "All my original roles".
