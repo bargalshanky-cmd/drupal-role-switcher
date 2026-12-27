@@ -1,6 +1,6 @@
 # Role Switcher
 
-**Author:** Shanky
+**Author:** Vaibhav Bargal
 **Date:** 2026-06-30
 **Compatibility:** Drupal 10.x and Drupal 11.x (`core_version_requirement: ^10 || ^11`)
 
